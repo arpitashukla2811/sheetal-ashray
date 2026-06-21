@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Color Palette */
+  --color-primary-green: #18392b;
+  --color-secondary-dark: #0e2219;
+  --color-accent-gold: #d5b263;
+  --color-accent-gold-hover: #c49e4d;
+  --color-base-bg: #ffffff;
+
+  /* UI Colors */
+  --color-text-dark: #2c3e35;
+  --color-text-muted: #62756c;
+  --color-text-light: #ffffff;
+  --color-bg-light: #f4f7f5;
+  --color-bg-dark-accent: #11281e;
+
+  /* Font Families */
+  --font-serif: var(--font-serif-editor), Playfair Display, Lora, Georgia, serif;
+  --font-sans: var(--font-sans-editor), Plus Jakarta Sans, Inter, sans-serif;
+
+  /* Premium Shadows (tinted Forest Green depth) */
+  --shadow-sm: 0 4px 12px rgba(24, 57, 43, 0.04);
+  --shadow-md: 0 12px 30px rgba(24, 57, 43, 0.06);
+  --shadow-lg: 0 20px 40px rgba(24, 57, 43, 0.10);
+  --shadow-xl: 0 30px 60px rgba(24, 57, 43, 0.14);
+  --shadow-glass: 0 8px 32px 0 rgba(24, 57, 43, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-base-bg text-text-dark font-sans antialiased min-h-screen flex flex-col;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-primary-green font-bold leading-tight;
+  }
+
+  /* Headings inside light text containers or dark sections inherit their text colors */
+  .text-text-light h1,
+  .text-text-light h2,
+  .text-text-light h3,
+  .text-text-light h4,
+  .text-text-light h5,
+  .text-text-light h6,
+  .text-white h1,
+  .text-white h2,
+  .text-white h3,
+  .text-white h4,
+  .text-white h5,
+  .text-white h6,
+  [class*="bg-primary-green"] h1,
+  [class*="bg-primary-green"] h2,
+  [class*="bg-primary-green"] h3,
+  [class*="bg-primary-green"] h4,
+  [class*="bg-secondary-dark"] h1,
+  [class*="bg-secondary-dark"] h2,
+  [class*="bg-secondary-dark"] h3,
+  [class*="bg-secondary-dark"] h4,
+  [class*="bg-gradient-to-br"] h1,
+  [class*="bg-gradient-to-br"] h2,
+  [class*="bg-gradient-to-br"] h3,
+  [class*="bg-gradient-to-br"] h4 {
+    color: inherit;
+  }
+}
+
+/* Custom Centered Container Spacing */
+@utility container {
+  width: 100% !important;
+  max-width: 1280px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+
+  @media (min-width: 768px) {
+    padding-left: 2.5rem !important;
+    padding-right: 2.5rem !important;
+  }
+}
+
+/* Frosted Glass Utilities */
+.glass-panel {
+  @apply bg-white/70 backdrop-blur-md border border-white/40 shadow-glass;
+}
+
+.glass-panel-dark {
+  @apply bg-primary-green/20 backdrop-blur-md border border-white/10 shadow-glass;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
